@@ -1,0 +1,42 @@
+{
+    "name": "aws-account-monitor",
+    "displayName": "AWS Account Monitor",
+    "description": "Shows current AWS account in the status bar",
+    "version": "0.1.0",
+    "engines": {
+        "vscode": "^1.74.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "configuration": {
+            "title": "AWS Account Monitor",
+            "properties": {
+                "awsAccountMonitor.refreshInterval": {
+                    "type": "number",
+                    "default": 30,
+                    "description": "Refresh interval in seconds"
+                },
+                "awsAccountMonitor.showAccountName": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Show account alias/name if available"
+                }
+            }
+        }
+    },
+    "scripts": {
+        "compile": "pnpm tsc -p ./",
+        "watch": "pnpm tsc -watch -p ./"
+    },
+    "devDependencies": {
+        "@types/node": "^20.0.0",
+        "@types/vscode": "^1.74.0",
+        "typescript": "^5.0.0"
+    }
+}
